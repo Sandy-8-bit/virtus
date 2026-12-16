@@ -10,18 +10,18 @@ const columns = [
 ];
 
 const navigation = [
-  { label: "Client Solutions", href: "#solutions", items: ["Execution Services", "Workflow Technology", "Liquidity Sourcing", "Trading Analytics", "Virtu Capital Markets"] },
+  { label: "Client Solutions", href: "#solutions", items: ["Execution Services", "Workflow Technology", "Trading Analytics"] },
   { label: "About", href: "#about", items: ["Transparency", "Awards", "Investor Relations"] },
-  { label: "Market Making", href: "#market-making", items: ["Client Market Making", "Customized Liquidity"] },
+  { label: "Market Making", href: "#market-making", items: ["Client Market Making"] },
   { label: "Thinking", href: "#spotlight", items: ["Thought Leadership", "Press Releases", "Comment Letters"] },
 ];
 
 function NavigationMenu({ menu }: { menu: (typeof navigation)[number] }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="nav-menu" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); event.currentTarget.querySelector("button")?.focus(); } }}>
-      {menu.label === "Client Solutions" ? <><Link className="nav-trigger" href="/solutions">{menu.label}</Link><button type="button" className="nav-expand" aria-label="Show Client Solutions menu" aria-expanded={open} onClick={() => setOpen(!open)}>⌄</button></> : <button type="button" className="nav-trigger" aria-expanded={open} onClick={() => setOpen(!open)}>{menu.label}</button>}
-      {open && <div className="nav-dropdown">{menu.items.map((item) => <Link key={item} href={item === "Execution Services" ? "/execution" : item === "Workflow Technology" ? "/workflow" : item === "Trading Analytics" ? "/analytics" : menu.label === "Client Solutions" ? "/solutions#liquidity" : `/${menu.href}`} onClick={() => setOpen(false)}>{item}</Link>)}</div>}
+    <div className="nav-menu" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); event.currentTarget.querySelector<HTMLElement>(".nav-trigger")?.focus(); } }}>
+      {(menu.label === "Client Solutions" || menu.label === "Market Making") ? <Link className="nav-trigger" href={menu.label === "Market Making" ? "/market-making" : "/solutions"} onFocus={(event) => { if (!event.currentTarget.parentElement?.contains(event.relatedTarget)) setOpen(true); }}>{menu.label}</Link> : <button type="button" className="nav-trigger" aria-expanded={open} onClick={() => setOpen(!open)}>{menu.label}</button>}
+      {open && <div className="nav-dropdown">{menu.items.map((item) => <Link key={item} href={item === "Customized Liquidity" ? "/market-making#customized-liquidity" : item === "Thought Leadership" ? "/thought-leadership" : item === "Client Market Making" ? "/client-market-making" : item === "Execution Services" ? "/execution" : item === "Workflow Technology" ? "/workflow" : item === "Trading Analytics" ? "/analytics" : menu.label === "Client Solutions" ? "/solutions#liquidity" : `/${menu.href}`} onClick={() => setOpen(false)}>{item}</Link>)}</div>}
     </div>
   );
 }
@@ -29,7 +29,7 @@ function NavigationMenu({ menu }: { menu: (typeof navigation)[number] }) {
 function Identity({ light = false }: { light?: boolean }) {
   return (
     <span className="identity">
-      <Image src={light ? "/logo-dark.svg" : "/logo.svg"} alt="Virtu Financial" width={180} height={59} />
+      <Image src={light ? "/logo-dark.svg" : "/logo.svg"} alt="Virtuss Financial" width={180} height={59} />
     </span>
   );
 }
@@ -45,9 +45,9 @@ export function Header({ light = false }: { light?: boolean }) {
     <header className={`header${light ? " header-light" : ""}${scrolled ? " scrolled" : ""}`}>
       <div className="header-inner">
         <div className="utility">
-          <Link href="/#about">Investors</Link>
-          <Link href="/#contact">Contact</Link>
-          <Link href="/#about">Careers</Link>
+
+
+
           <Link href="/login">Login</Link>
         </div>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -57,7 +57,7 @@ export function Header({ light = false }: { light?: boolean }) {
             <Identity light={light} />
           </Link>
           <NavigationMenu menu={navigation[2]} />
-          <NavigationMenu menu={navigation[3]} />
+          <Link className="nav-trigger thinking-nav-link" href="/thought-leadership">Thinking</Link>
         </nav>
         <div className="mobile-head">
           <Link href="/" aria-label="Home">
@@ -70,8 +70,8 @@ export function Header({ light = false }: { light?: boolean }) {
               <span></span>
             </summary>
             <nav aria-label="Mobile navigation">
-              {navigation.map((menu) => menu.label === "About" ? <Link key={menu.label} href="/about">About</Link> : menu.label === "Client Solutions" ? <div key={menu.label}><Link href="/solutions">Client Solutions</Link><details className="mobile-submenu"><summary>Explore solutions</summary><div>{menu.items.map((item) => <Link key={item} href={item === "Execution Services" ? "/execution" : item === "Workflow Technology" ? "/workflow" : item === "Trading Analytics" ? "/analytics" : "/solutions#liquidity"}>{item}</Link>)}</div></details></div> : <details className="mobile-submenu" key={menu.label}><summary>{menu.label}</summary><div>{menu.label === "Client Solutions" && <Link href="/solutions">All Client Solutions</Link>}{menu.items.map((item) => <Link key={item} href={item === "Execution Services" ? "/execution" : item === "Workflow Technology" ? "/workflow" : item === "Trading Analytics" ? "/analytics" : menu.label === "Client Solutions" ? "/solutions#liquidity" : `/${menu.href}`}>{item}</Link>)}</div></details>)}
-              <Link href="/#contact">Contact</Link>
+              {navigation.map((menu) => menu.label === "Thinking" ? <Link key={menu.label} href="/thought-leadership">Thinking</Link> : menu.label === "Market Making" ? <div key={menu.label}><Link href="/market-making">Market Making</Link><details className="mobile-submenu"><summary>Explore market making</summary><div><Link href="/client-market-making">Client Market Making</Link></div></details></div> : menu.label === "About" ? <Link key={menu.label} href="/about">About</Link> : menu.label === "Client Solutions" ? <div key={menu.label}><Link href="/solutions">Client Solutions</Link><details className="mobile-submenu"><summary>Explore solutions</summary><div>{menu.items.filter((item) => menu.label !== "Thinking" || item !== "Thought Leadership").map((item) => <Link key={item} href={item === "Customized Liquidity" ? "/market-making#customized-liquidity" : item === "Thought Leadership" ? "/thought-leadership" : item === "Client Market Making" ? "/client-market-making" : item === "Execution Services" ? "/execution" : item === "Workflow Technology" ? "/workflow" : item === "Trading Analytics" ? "/analytics" : "/solutions#liquidity"}>{item}</Link>)}</div></details></div> : <details className="mobile-submenu" key={menu.label}><summary>{menu.label}</summary><div>{menu.label === "Thinking" && <Link href="/thought-leadership">Thought Leadership</Link>}{menu.label === "Client Solutions" && <Link href="/solutions">All Client Solutions</Link>}{menu.items.filter((item) => menu.label !== "Thinking" || item !== "Thought Leadership").map((item) => <Link key={item} href={item === "Customized Liquidity" ? "/market-making#customized-liquidity" : item === "Thought Leadership" ? "/thought-leadership" : item === "Client Market Making" ? "/client-market-making" : item === "Execution Services" ? "/execution" : item === "Workflow Technology" ? "/workflow" : item === "Trading Analytics" ? "/analytics" : menu.label === "Client Solutions" ? "/solutions#liquidity" : `/${menu.href}`}>{item}</Link>)}</div></details>)}
+    
               <Link href="/login">Login</Link>
             </nav>
           </details>
@@ -101,7 +101,7 @@ export function Footer() { return (
             ))}
           </div>
           <div className="footer-bottom">
-            <p>Â© 2026 Virtu Financial</p>
+            <p>Â© 2026 Virtuss Financial</p>
             <div>
               <p>Legal &nbsp;&nbsp; Privacy &nbsp;&nbsp; Accessibility</p>
               <p></p>

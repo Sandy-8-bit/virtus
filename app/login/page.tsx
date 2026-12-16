@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (username === "virtus" && password === "13579") {
+    if (username === "virtuss" && password === "13579") {
       router.push("/dashboard");
     } else {
       setError("Incorrect username or password.");

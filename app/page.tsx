@@ -40,7 +40,7 @@ export default function Home() {
             <div className="hero-copy">
               <h1>Transparent trading solutions meet advanced technology</h1>
               <p>
-                As a leading financial services firm, we leverage cutting-edge technology to provide execution services and data, analytics and connectivity products to our clients and deliver liquidity to the global markets. Leveraging our global market making expertise and infrastructure, Virtu provides a robust product suite including offerings in execution, liquidity sourcing, analytics and broker- neutral, multi-dealer platforms in workflow technology.
+                As a leading financial services firm, we leverage cutting-edge technology to provide execution services and data, analytics and connectivity products to our clients and deliver liquidity to the global markets. Leveraging our global market making expertise and infrastructure, Virtuss provides a robust product suite including offerings in execution, liquidity sourcing, analytics and broker- neutral, multi-dealer platforms in workflow technology.
               </p>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function Home() {
               <p>
                 <strong>Bolster your data. Enrich your intelligence.</strong>
                 <br />
-                Powered by Virtu, the new Open Technology platform leverages our global and multi-asset class foundational products and client-focused offerings into a data-as-a-service solution. The platform offers a growing library of application programing interfaces (APIs) and other tools to supply you with your Virtu data.
+                Powered by Virtuss, the new Open Technology platform leverages our global and multi-asset class foundational products and client-focused offerings into a data-as-a-service solution. The platform offers a growing library of application programing interfaces (APIs) and other tools to supply you with your Virtuss data.
               </p>
               <Button href="#contact">Contact Us</Button>
             </div>
@@ -115,7 +115,7 @@ export default function Home() {
                 <br /> market-making technology
               </h2>
               <p>
-                As a leading global market maker, Virtu generates deep liquidity that helps to create more efficient markets around the world. We combine our market structure expertise and execution technology to provide competitive bids and offers in over 25,000 securities, at over 235 venues, in 50+ countries worldwide
+                As a leading global market maker, Virtuss generates deep liquidity that helps to create more efficient markets around the world. We combine our market structure expertise and execution technology to provide competitive bids and offers in over 25,000 securities, at over 235 venues, in 50+ countries worldwide
               </p>
               <Button href="#about">See How</Button>
             </div>
@@ -130,7 +130,7 @@ export default function Home() {
           </div>
         </section>
         <section className="contact" id="contact">
-          <h2>Learn more about Virtu</h2>
+          <h2>Learn more about Virtuss</h2>
           <Button href="#footer" dark>
             Contact Us
           </Button>
