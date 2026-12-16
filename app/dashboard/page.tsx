@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import Image from "next/image";
 
 const clients = [
   { name: "Avery Bennett", date: "2025-04-12", amount: "$108,551", status: "Completed", remarks: "Processed successfully" },
@@ -14,16 +15,16 @@ const clients = [
 ];
 
 const rowCountries = [
-  { flag: "????", name: "United States" },
-  { flag: "????", name: "India" },
-  { flag: "????", name: "India" },
-  { flag: "????", name: "India" },
-  { flag: "????", name: "United Kingdom" },
-  { flag: "????", name: "Germany" },
-  { flag: "????", name: "Australia" },
-  { flag: "????", name: "United States" },
-  { flag: "????", name: "India" },
-  { flag: "????", name: "United Kingdom" },
+  { flag: "us", name: "United States" },
+  { flag: "in", name: "India" },
+  { flag: "in", name: "India" },
+  { flag: "in", name: "India" },
+  { flag: "gb", name: "United Kingdom" },
+  { flag: "de", name: "Germany" },
+  { flag: "au", name: "Australia" },
+  { flag: "us", name: "United States" },
+  { flag: "in", name: "India" },
+  { flag: "gb", name: "United Kingdom" },
 ];
 
 export default function DashboardPage() {
@@ -36,7 +37,7 @@ export default function DashboardPage() {
         <div className="dashboard-title"><div><h2>Client Details</h2><p>Fictional sample records</p></div><span>10 clients</span></div>
         <div className="table-scroll" role="region" aria-label="Client details" tabIndex={0}>
           <table><thead><tr><th scope="col">S.No</th><th scope="col">Client Name</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Remarks</th></tr></thead>
-            <tbody>{[...clients].reverse().map((client, index) => <tr key={client.name}><td>{String(index + 1).padStart(2, "0")}</td><th scope="row"><span className="client-flag" role="img" aria-label={rowCountries[index].name}>{rowCountries[index].flag}</span>{client.name}</th><td><time dateTime={client.date}>{client.date}</time></td><td>{client.amount}</td><td><span className={`client-status ${client.status.toLowerCase().replace(" ", "-")}`}>{client.status}</span></td><td>{client.remarks}</td></tr>)}</tbody>
+            <tbody>{[...clients].reverse().map((client, index) => <tr key={client.name}><td>{String(index + 1).padStart(2, "0")}</td><th scope="row"><Image className="client-flag" src={`/flags/${rowCountries[index].flag}.svg`} alt={rowCountries[index].name} width={25} height={17} />{client.name}</th><td><time dateTime={client.date}>{client.date}</time></td><td>{client.amount}</td><td><span className={`client-status ${client.status.toLowerCase().replace(" ", "-")}`}>{client.status}</span></td><td>{client.remarks}</td></tr>)}</tbody>
           </table>
         </div>
       </div>
