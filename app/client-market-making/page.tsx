@@ -3,9 +3,9 @@ import { Header, Footer } from "../components/SiteChrome";
 
 const highlights = [
   { title: "Quality order execution", icon: "globe", body: "We provide superior order execution to clients globally, across multiple asset classes." },
-  { title: "Deep liquidity", icon: "liquidity", body: "Hundreds of broker-dealers in the marketplace rely on Virtuss’s market-making capabilities because of our deep liquidity. We handle ~25% of market orders placed by retail investors in the US.¹ In small- and mid-cap securities where liquidity is harder to find, our leading market share helps you find the other side of the trade.", note: "¹ Based on Rule 605 Market Share, June 2019" },
-  { title: "Expertise in block trading", icon: "trading", body: "Virtuss maintains a specialized market-making desk staffed with traders who are experts in handling harder-to-trade orders such as oversized blocks, specialized client order types and stocks affected by breaking news or events." },
-  { title: "Renowned client service", icon: "service", body: "Virtuss provides personal service to build strong relationships, quickly answer inquiries and resolve trading issues. Our market makers, relationship managers and operations specialists serve as a single point of contact for meeting your demands and helping determine the right strategy or service for your needs." },
+  { title: "Deep liquidity", icon: "liquidity", body: "Hundreds of broker-dealers in the marketplace rely on Virtu’s market-making capabilities because of our deep liquidity. We handle ~25% of market orders placed by retail investors in the US.¹ In small- and mid-cap securities where liquidity is harder to find, our leading market share helps you find the other side of the trade.", note: "¹ Based on Rule 605 Market Share, June 2019" },
+  { title: "Expertise in block trading", icon: "trading", body: "Virtu maintains a specialized market-making desk staffed with traders who are experts in handling harder-to-trade orders such as oversized blocks, specialized client order types and stocks affected by breaking news or events." },
+  { title: "Renowned client service", icon: "service", body: "Virtu provides personal service to build strong relationships, quickly answer inquiries and resolve trading issues. Our market makers, relationship managers and operations specialists serve as a single point of contact for meeting your demands and helping determine the right strategy or service for your needs." },
 ];
 
 function HighlightIcon({ type }: { type: string }) {

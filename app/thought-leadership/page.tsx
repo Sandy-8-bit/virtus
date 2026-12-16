@@ -27,6 +27,6 @@ export default function ThoughtLeadershipPage() {
         </div>
       </article>)}
     </div></section>
-    <section className="contact" id="contact"><h2>Learn more about Virtuss</h2><a className="button button-dark" href="/#contact">Contact</a></section>
+    <section className="contact" id="contact"><h2>Learn more about Virtu</h2><a className="button button-dark" href="/#contact">Contact</a></section>
   </main><Footer /></>;
 }

@@ -30,7 +30,7 @@ const rowCountries = [
 export default function DashboardPage() {
   return (
     <main className="client-dashboard">
-      <header className="dashboard-header"><Link href="/" className="dashboard-brand">VIRTUSS <span>Dashboard</span></Link><Link href="/">Back to home</Link></header>
+      <header className="dashboard-header"><Link href="/" className="dashboard-brand">VIRTU <span>Dashboard</span></Link><Link href="/">Back to home</Link></header>
       <div className="dashboard-content">
         <p className="eyebrow">Dashboard</p>
         <h1>Hello, welcome!</h1>

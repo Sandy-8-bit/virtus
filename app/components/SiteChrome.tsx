@@ -29,7 +29,7 @@ function NavigationMenu({ menu }: { menu: (typeof navigation)[number] }) {
 function Identity({ light = false }: { light?: boolean }) {
   return (
     <span className="identity">
-      <Image src={light ? "/logo-dark.svg" : "/logo.svg"} alt="Virtuss Financial" width={180} height={59} />
+      <Image src={light ? "/logo-dark.svg" : "/logo.svg"} alt="Virtu Financial" width={180} height={59} />
     </span>
   );
 }
@@ -101,7 +101,7 @@ export function Footer() { return (
             ))}
           </div>
           <div className="footer-bottom">
-            <p>Â© 2026 Virtuss Financial</p>
+            <p>Â© 2026 Virtu Financial</p>
             <div>
               <p>Legal &nbsp;&nbsp; Privacy &nbsp;&nbsp; Accessibility</p>
               <p></p>

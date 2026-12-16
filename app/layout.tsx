@@ -4,8 +4,8 @@ import "./globals.css";
 
 const montserrat = localFont({ src: "./fonts/Montserrat-Variable.ttf", variable: "--font-montserrat", display: "swap" });
 export const metadata: Metadata = {
-  title: "Market Making | Virtuss Finance",
-  description: "Market making at Virtuss Finance.",
+  title: "Market Making | Virtu Finance",
+  description: "Market making at Virtu Finance.",
 };
 export default function RootLayout({
   children,
