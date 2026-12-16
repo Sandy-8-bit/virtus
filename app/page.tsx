@@ -1,69 +1,143 @@
+﻿"use client";
+import { Header, Footer } from "./components/SiteChrome";
 import Image from "next/image";
 
-export default function Home() {
+function Button({
+  href,
+  children,
+  dark = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  dark?: boolean;
+}) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <a className={`button${dark ? " button-dark" : ""}`} href={href}>
+      {children}
+    </a>
   );
 }
+function HeroArt() {
+  return (
+    <svg className="hero-art" viewBox="0 0 650 480" aria-hidden="true">
+      <polygon points="0,70 170,240 0,410" fill="#00679c" />
+      <polygon points="100,135 205,240 100,345" fill="#0087b9" opacity=".8" />
+      <polygon points="150,0 390,240 150,480" fill="#00679c" />
+      <polygon points="470,0 230,240 470,480" fill="#087a77" opacity=".75" />
+      <polygon points="650,70 480,240 650,410" fill="#087a77" />
+      <polygon points="520,135 415,240 520,345" fill="#13867e" opacity=".8" />
+      <polygon points="310,155 395,240 310,325 225,240" fill="#00c99a" />
+    </svg>
+  );
+}
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <main id="top">
+        <section className="hero">
+          <div className="container hero-inner">
+            <div className="hero-copy">
+              <h1>Transparent trading solutions meet advanced technology</h1>
+              <p>
+                As a leading financial services firm, we leverage cutting-edge technology to provide execution services and data, analytics and connectivity products to our clients and deliver liquidity to the global markets. Leveraging our global market making expertise and infrastructure, Virtu provides a robust product suite including offerings in execution, liquidity sourcing, analytics and broker- neutral, multi-dealer platforms in workflow technology.
+              </p>
+            </div>
+          </div>
+          <HeroArt />
+          <a
+            className="down-chevron"
+            href="#spotlight"
+            aria-label="Explore the page"
+          ></a>
+        </section>
+        <section className="feature spotlight" id="spotlight">
+          <div className="container feature-grid">
+            <div className="art-wrap spotlight-art">
+              <Image
+                src="/second%20section.svg"
+                width="346"
+                height="384"
+                alt="Circular teal geometric illustration"
+              />
+            </div>
+            <div className="feature-copy">
+              <p className="eyebrow">Spotlight</p>
+              <h2>Open Technology Platform</h2>
+              <p>
+                <strong>Bolster your data. Enrich your intelligence.</strong>
+                <br />
+                Powered by Virtu, the new Open Technology platform leverages our global and multi-asset class foundational products and client-focused offerings into a data-as-a-service solution. The platform offers a growing library of application programing interfaces (APIs) and other tools to supply you with your Virtu data.
+              </p>
+              <Button href="#contact">Contact Us</Button>
+            </div>
+          </div>
+        </section>
+        <section className="feature alt" id="solutions">
+          <div className="container feature-grid">
+            <div className="feature-copy">
+              <p className="eyebrow">Client Solutions</p>
+              <h2>
+                A suite of innovative,
+                <br /> transparent solutions
+              </h2>
+              <p>
+                We offer customizable solutions with superior trading technologies that empower you to improve investment returns and effectively mitigate risk across asset classes.
+              </p>
+              <Button href="#market-making">Read More</Button>
+            </div>
+            <div className="art-wrap solutions-art">
+              <Image
+                src="/third%20section.svg"
+                width="600"
+                height="534"
+                loading="lazy"
+                alt="Interlocking geometric shapes in shades of green"
+              />
+            </div>
+          </div>
+        </section>
+        <section className="feature" id="market-making">
+          <div className="container feature-grid">
+            <div className="art-wrap market-art">
+              <Image
+                src="/4th%20section.png"
+                width="800"
+                height="449"
+                loading="lazy"
+                alt="Geometric forms connected by green ribbons"
+              />
+            </div>
+            <div className="feature-copy">
+              <p className="eyebrow">Market Making</p>
+              <h2>
+                At our core, we explore
+                <br /> market-making technology
+              </h2>
+              <p>
+                As a leading global market maker, Virtu generates deep liquidity that helps to create more efficient markets around the world. We combine our market structure expertise and execution technology to provide competitive bids and offers in over 25,000 securities, at over 235 venues, in 50+ countries worldwide
+              </p>
+              <Button href="#about">See How</Button>
+            </div>
+          </div>
+        </section>
+        <section className="about alt" id="about">
+          <div className="container">
+            <h2>
+              We combine our market structure expertise and execution technology to provide deep liquidity to our clients while creating more efficient and stable markets worldwide.
+            </h2>
+            <Button href="#contact">Learn More</Button>
+          </div>
+        </section>
+        <section className="contact" id="contact">
+          <h2>Learn more about Virtu</h2>
+          <Button href="#footer" dark>
+            Contact Us
+          </Button>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
